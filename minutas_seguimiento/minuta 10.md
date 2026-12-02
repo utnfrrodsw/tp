@@ -29,6 +29,7 @@ No aplica. Este documento registra una actualización técnica y no una reunión
 - La aplicación está implementada con React y Vite; incluye inicio de sesión, almacenamiento de token y rol, y pantallas para alumnos y docentes.
 - La navegación y los elementos del menú se adaptan al rol, pero eso no constituye una restricción de acceso.
 - La página de asistencias del alumno indica que la funcionalidad aún no está desarrollada.
+- La verificación actual de `npm run lint` y `npm run build` finaliza correctamente; el build informa que un bundle supera los 500 kB.
 
 ### 3.2. Backend
 

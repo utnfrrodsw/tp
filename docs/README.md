@@ -116,6 +116,35 @@ A continuación se enumeran las minutas por período y, al final, una actualizac
 
 ## Estructura del proyecto
 
+La estructura actual, verificada en los repositorios, se resume así:
+
+```
+backendapp_tpGS/
+├── src/
+│   ├── config/
+│   ├── middleware/
+│   ├── modules/
+│   ├── seeders/
+│   └── index.ts
+└── package.json
+
+frontendapp_tpGS/
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── pages/
+│   ├── schemas/
+│   └── App.jsx
+└── package.json
+
+tpGestionSecundaria/
+├── docs/
+│   └── README.md
+└── minutas_seguimiento/
+```
+
+La estructura detallada a continuación corresponde a una versión anterior del proyecto y se conserva solo como referencia histórica.
+
 ```
 DSW2025/
 ├── backendapp_tpGS/                 # Backend Node.js/Express
@@ -188,14 +217,13 @@ DSW2025/
 
 ## Features Tracking
 
-Última actualización: 11/10/2025
+Último relevamiento del código: 02/12/2026; ver [Minuta 10](../minutas_seguimiento/minuta%2010.md).
+
+Los estados de las features se contrastaron con los repositorios en esta fecha. Las referencias a commits y minutas en las tablas son históricas.
 
 ### Resumen Ejecutivo
 
-- **Total Features**: 80
-- **Completadas**: 62 (77.5%)
-- **En Progreso**: 8 (10.0%)
-- **Pendientes**: 10 (12.5%)
+El sistema ya permite registrar alumnos, gestionar personas y cursos, organizar dictados y consultar exámenes y calificaciones desde las vistas de alumnos y docentes. El seguimiento también reúne mejoras de interfaz en curso y requisitos de aprobación directa que todavía deben completarse. La vista de administrador no forma parte del alcance actual.
 
 ### Epic 1: Registro de Alumnos
 
@@ -213,7 +241,7 @@ DSW2025/
 
 ### Epic 2: Gestión de Personas / Usuarios
 
-**Objetivo**: Sistema de usuarios con múltiples roles (alumno, docente, admin), gestión y edición de perfil, navegación contextual.
+**Objetivo**: Sistema de usuarios para alumnos y docentes, gestión y edición de perfil, navegación contextual.
 
 | ID    | Feature                    | Descripción                                                                       | Estado | Commit / Minuta / Fecha                                       |
 | ----- | -------------------------- | --------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------- |
@@ -221,13 +249,13 @@ DSW2025/
 | F-007 | Edición de perfil          | Edición de datos personales y especialidad, integración con backend.              | ✅     | 1b38b051, 1dd6ffba, 09cba39; <br>Minuta 6 (sep 2025)          |
 | F-008 | Contexto de usuario        | UserContext y UserProvider para navegación y persistencia por tipo usuario.       | ✅     | 1b38b051, 8fec2a59; <br>Minuta 7 (oct 2025)                   |
 | F-009 | Dashboard por rol          | Routing y renderizado de DashboardAlumno y DashboardDocente según rol.            | ✅     | 1b38b051, 5cda332f; <br>Minuta 6/7                            |
-| F-010 | Listado de usuarios        | Vista Home con selección y filtrado de alumnos/docentes, integración con backend. | ✅     | 5cda332f, 0da004e4; <br>Minuta 6                              |
-| F-011 | Autenticación simple       | Login por DNI y persistencia en localStorage.                                     | ✅     | 5cda332f, 1b38b051; <br>Minuta 6/7                            |
-| F-012 | Selección de usuario       | Selección manual en Home, derivación a dashboards según tipo.                     | ✅     | 5cda332f; <br>Minuta 6                                        |
-| F-013 | Página de login y registro | Página dedicada para iniciar sesión (login) o registrarse.                        | 🔄     | _(pendiente de implementación)_                               |
-| F-014 | Vista de admin             | Dar funcionalidades especiales del admin                                          | 🔄     | _(pendiente de implementación)_                               |
+| F-010 | Listado de usuarios        | Listado y filtrado de alumnos/docentes en la vista de demostración.             | ✅     | `App.jsx` (`/demo`)                                            |
+| F-011 | Autenticación con credenciales | Login con legajo o email, JWT y persistencia de sesión en localStorage.         | ✅     | `LoginPage.jsx`, módulo `auth` y `UserProvider.jsx`            |
+| F-012 | Selección de usuario        | Selección manual de alumno/docente en la vista de demostración.                  | ✅     | `App.jsx` (`/demo`)                                            |
+| F-013 | Página de login y registro | Pantallas de inicio de sesión y registro de alumno.                              | ✅     | `LoginPage.jsx`, `RegistrarAlumno.jsx`                         |
+| F-014 | Vista de admin             | Funcionalidades especiales de administrador. No está en el alcance actual.       | N/A    | La proposal contempla alumno y docente                        |
 
-**Progreso:** 8/10 (80%) 🔄
+**Progreso:** 9/9 (100%); F-014 está fuera del alcance actual.
 
 ### Epic 3: Gestión de Exámenes y Evaluaciones
 
@@ -288,11 +316,11 @@ DSW2025/
 
 | ID    | Feature                                          | Estado |
 | ----- | ------------------------------------------------ | ------ |
-| B-001 | Backend en JavaScript                            | ✅     |
+| B-001 | Backend en TypeScript                            | ✅     |
 | B-002 | Framework web (Express.js)                       | ✅     |
 | B-003 | API REST expuesta                                | ✅     |
 | B-004 | BD persistente externa (MySQL)                   | ✅     |
-| B-005 | ORM/Mapper (Sequelize)                           | ✅     |
+| B-005 | ORM/Mapper (MikroORM)                            | ✅     |
 | B-006 | Arquitectura por capas                           | ✅     |
 | B-007 | Validación de entrada y manejo de errores        | ✅     |
 | B-008 | package.json dependencias                        | ✅     |
@@ -345,6 +373,7 @@ DSW2025/
 - 🔄 = En progreso
 - ⏳ = No iniciado, pendiente para el próximo período
 - 🚩 = Pendiente para la etapa de aprobación directa (no realizado aún)
+- N/A = Fuera del alcance actual
 
   
 ## Link de Pull Request
@@ -361,6 +390,16 @@ Los endpoints de usuarios y foros indicados como **JWT** requieren enviar el enc
 | ------ | ---- | ----------- |
 | POST | `/api/auth/login` | `{"identifier": "...", "password": "..."}` |
 | POST | `/users/login` | `{"usuario": "...", "password": "..."}` |
+
+Ejemplo de inicio de sesión con legajo:
+
+```bash
+curl -X POST http://localhost:4000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d "{\"identifier\":\"<legajo>\",\"password\":\"<contraseña>\"}"
+```
+
+La respuesta exitosa contiene `user` (sin la contraseña) y `token` (JWT). En `/api/auth/login`, `identifier` acepta legajo o email.
 
 ### Usuarios
 

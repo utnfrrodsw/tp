@@ -9,6 +9,7 @@
 ### Repositorios
 * [frontendapp_tpGS](https://github.com/MartinianoLeonCorrea/frontendapp_tpGS.git)
 * [backendapp_tpGS](https://github.com/MartinianoLeonCorrea/backendapp_tpGS.git)
+* [Pull Request de entrega de tpGestionSecundaria](https://github.com/utnfrrodsw/tp/pull/192)
 
 ### Descripción
 Desarrollamos una plataforma digital intuitiva y segura para institutos secundarios, diseñada para optimizar la gestión académica diaria. La aplicación se centra en la inscripción y gestión de alumnos, la organización de cursos y dictados de materias, y la administración de exámenes y calificaciones, con accesos personalizados según el rol del usuario (alumno o docente). Entre sus funcionalidades destacamos el acceso a un calendario interno con exámenes y eventos próximos propios del usuario, un foro como esapacio de consultas y avisos que compartirán entre el docente y sus alumnos, y todo esto sumado a las funcionalidades elementales ya mencionadas logran facilitar la operación diaria de la escuela, reducir el papeleo y mejorar la comunicación entre docentes y alumnos.  
