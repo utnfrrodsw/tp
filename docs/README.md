@@ -7,18 +7,72 @@
 - [Tecnologías utilizadas](#tecnolog%C3%ADas-utilizadas)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Feature tracking](#features-tracking)
-- [Documentación de la API (pendiente)](#documentaci%C3%B3n-de-la-api)
+- [Documentación de la API](#documentaci%C3%B3n-de-la-api)
 - [Evidencia de ejecución de test automáticos (pendiente)](#evidencia-de-ejecuci%C3%B3n-de-test-autom%C3%A1ticos)
 - [Video demo de app (pendiente)](#video-demo-de-app)
 
 ## Instalación del Proyecto
 
-_Pendiente para AD_
+### Requisitos
+
+- Node.js y npm.
+- MySQL en ejecución.
+- Acceso a los repositorios de backend y frontend.
+
+### Puesta en marcha local
+
+1. Clonar los repositorios de la aplicación:
+
+   ```bash
+   git clone https://github.com/MartinianoLeonCorrea/backendapp_tpGS.git
+   git clone https://github.com/MartinianoLeonCorrea/frontendapp_tpGS.git
+   ```
+
+2. Crear la base de datos MySQL indicada por el proyecto:
+
+   ```sql
+   CREATE DATABASE secundaria;
+   ```
+
+3. Configurar el backend:
+
+   ```bash
+   cd backendapp_tpGS
+   npm ci
+   ```
+
+   Copiar `.env.example` como `.env` y completar los valores de MySQL y `JWT_SECRET`. El ejemplo configura el servidor en el puerto `4000`, que es el destino del proxy del frontend.
+
+4. Crear las tablas y cargar los datos de demostración:
+
+   ```bash
+   npm run db:setup
+   ```
+
+   Este script ejecuta la actualización del esquema y luego carga los datos de demostración. La base `secundaria` debe haberse creado previamente en MySQL, como se indica en el paso 2.
+
+5. Iniciar el backend en una terminal:
+
+   ```bash
+   npm run dev
+   ```
+
+6. En otra terminal, iniciar el frontend:
+
+   ```bash
+   cd frontendapp_tpGS
+   npm ci
+   npm run dev
+   ```
+
+7. Abrir la dirección local que muestra Vite (por defecto, `http://localhost:5173`). Mantener ambos servidores en ejecución mientras se usa la aplicación.
+
+No compartir ni subir el archivo `.env`; contiene credenciales locales.
 
 ## Minutas de los períodos
 
 Nuestra manera de documentar el progreso del desarrollo del proyecto fue generar minutas pero no por reunión sino más bien por período de tiempo (aproximadamente cada 30 días). En ellas registramos las reuniones y consultas que se tuvieron en ese período, las decisiones que se tomaron y las dificultades que se hayaron, así como también los cambios en el código que se realizaron en ambos repositorios (front y back), las nuevas tecnologías que se iban implementando y la proyección de los objetivos a lograr para el siguiente período.  
-A continuación una enumeración descriptiva de las minutas por período hasta la fecha.
+A continuación se enumeran las minutas por período y, al final, una actualización técnica extraordinaria del estado actual.
 
 - **[Minuta 1](https://github.com/MartinianoLeonCorrea/tpGestionSecundaria/blob/main/minutas_seguimiento/minuta%201.md)**  
   Definición y conceptualización general e inicial del proyecto.
@@ -34,18 +88,24 @@ A continuación una enumeración descriptiva de las minutas por período hasta l
   Refactorización, optimización y avance en la integración funcional entre frontend y backend, con especial énfasis en formularios, dashboards y gestión de exámenes y dictados.
 - **[Minuta 7](https://github.com/MartinianoLeonCorrea/tpGestionSecundaria/blob/main/minutas_seguimiento/minuta%207.md)**  
   Definición de la identidad visual y nombre de la aplicación, junto con mejoras y testeo de funcionalidades clave en frontend y backend.
+- **[Minuta 8](https://github.com/MartinianoLeonCorrea/tpGestionSecundaria/blob/main/minutas_seguimiento/minuta%208.md)**
+  Migración progresiva del backend a TypeScript y MikroORM, con ajustes de entidades, relaciones y seeders.
+- **[Minuta 9](https://github.com/MartinianoLeonCorrea/tpGestionSecundaria/blob/main/minutas_seguimiento/minuta%209.md)**
+  Implementación de inicio de sesión con JWT y mejoras de validación e integración entre frontend y backend.
+- **[Minuta 10](https://github.com/MartinianoLeonCorrea/tpGestionSecundaria/blob/main/minutas_seguimiento/minuta%2010.md)**
+  Actualización técnica del estado comprobado del proyecto al 02/12/2026; no corresponde a una reunión.
 
 ## Tecnologías utilizadas
 
 ### Backend
 
 - Node.js + Express 5.1.0
-- Sequelize ORM 6.37.7
-- Sequelize CLI 6.6.3
+- TypeScript 5.9.3
+- MikroORM 6.6.5 (driver MySQL)
 - MySQL 8.0
 - MySQL Workbench 8.0 CE (para desarrollo)
 - Dotenv 17.2.0
-- Yarn 1.22.22
+- npm
 - Nodemon 3.1.10 (para desarrollo)
 
 ### Frontend
@@ -293,7 +353,88 @@ DSW2025/
 
 ## Documentación de la API
 
-_Pendiente para AD_
+La API está implementada con Express y recibe solicitudes JSON. En el entorno local, la URL base es `http://localhost:4000`.
+
+Los endpoints de usuarios y foros indicados como **JWT** requieren enviar el encabezado `Authorization: Bearer <token>`. Para iniciar sesión están disponibles:
+
+| Método | Ruta | Cuerpo JSON |
+| ------ | ---- | ----------- |
+| POST | `/api/auth/login` | `{"identifier": "...", "password": "..."}` |
+| POST | `/users/login` | `{"usuario": "...", "password": "..."}` |
+
+### Usuarios
+
+| Método | Ruta | Acceso | Descripción |
+| ------ | ---- | ------ | ----------- |
+| GET | `/users` | JWT | Listar usuarios |
+| GET | `/users/without-user` | JWT | Listar personas que todavía no tienen usuario |
+| POST | `/users/register` | JWT | Crear un usuario para una persona existente |
+
+### Personas
+
+| Método | Ruta | Descripción |
+| ------ | ---- | ----------- |
+| POST | `/api/personas/alumnos` | Crear un alumno |
+| POST | `/api/personas/docentes` | Crear un docente |
+| GET | `/api/personas` | Listar personas |
+| GET | `/api/personas/curso/:cursoId/alumnos` | Listar alumnos de un curso |
+| GET | `/api/personas/:dni` | Obtener una persona por DNI |
+| PUT | `/api/personas/:dni` | Actualizar una persona |
+| DELETE | `/api/personas/:dni` | Eliminar una persona |
+
+### Cursos y materias
+
+| Método | Ruta | Descripción |
+| ------ | ---- | ----------- |
+| GET, POST | `/api/cursos` | Listar o crear cursos |
+| GET, PUT, DELETE | `/api/cursos/:id` | Obtener, actualizar o eliminar un curso |
+| GET, POST | `/api/materias` | Listar o crear materias |
+| GET, PUT, DELETE | `/api/materias/:id` | Obtener, actualizar o eliminar una materia |
+
+### Dictados
+
+| Método | Ruta | Descripción |
+| ------ | ---- | ----------- |
+| GET | `/api/dictados` | Listar dictados |
+| GET | `/api/dictados/:id` | Obtener un dictado |
+| GET | `/api/dictados/by-curso-materia` | Buscar dictados por curso y materia |
+| GET | `/api/dictados/persona/:personaId` | Buscar dictados por persona |
+| GET | `/api/dictados/persona/:personaId/activos` | Buscar dictados activos por persona |
+| POST | `/api/dictados` | Crear un dictado |
+| PUT | `/api/dictados/:id` | Actualizar un dictado |
+| DELETE | `/api/dictados/:id` | Eliminar un dictado |
+
+### Exámenes y evaluaciones
+
+| Método | Ruta | Descripción |
+| ------ | ---- | ----------- |
+| GET | `/api/examenes` | Listar exámenes; admite el filtro opcional `?dictadoId=:dictadoId` |
+| GET | `/api/examenes/materia/:materiaId` | Listar exámenes de una materia |
+| GET, PUT, DELETE | `/api/examenes/:id` | Obtener, actualizar o eliminar un examen |
+| POST | `/api/examenes` | Crear un examen |
+| GET | `/api/evaluaciones` | Listar evaluaciones |
+| GET | `/api/evaluaciones/examen/:examenId` | Listar evaluaciones de un examen |
+| GET | `/api/evaluaciones/alumno/:alumnoId` | Listar evaluaciones de un alumno |
+| GET | `/api/evaluaciones/alumno/:alumnoId/examen/:examenId` | Obtener evaluación de un alumno para un examen |
+| GET, PUT, DELETE | `/api/evaluaciones/:id` | Obtener, actualizar o eliminar una evaluación |
+| POST | `/api/evaluaciones` | Crear una evaluación |
+| POST | `/api/evaluaciones/batch-create` | Crear evaluaciones en lote |
+| PUT | `/api/evaluaciones/batch-update` | Actualizar evaluaciones en lote |
+
+### Materiales
+
+| Método | Ruta | Descripción |
+| ------ | ---- | ----------- |
+| GET, POST | `/api/materiales` | Listar o crear materiales |
+| GET | `/api/materiales/dictado/:dictadoId` | Listar materiales de un dictado |
+| GET, PUT, DELETE | `/api/materiales/:id` | Obtener, actualizar o eliminar un material |
+
+### Foro
+
+| Método | Ruta | Acceso | Descripción |
+| ------ | ---- | ------ | ----------- |
+| GET | `/api/foros/dictado/:dictadoId` | JWT | Listar mensajes del foro de un dictado |
+| POST | `/api/foros/dictado/:dictadoId` | JWT | Crear un mensaje en el foro |
 
 ## Evidencia de ejecución de test automáticos
 
@@ -301,7 +442,7 @@ _Pendiente para AD_
 
 ## Video demo de app
 
-_Pendiente para regularidad_
+_Pendiente para AD_
 
 ---
 
