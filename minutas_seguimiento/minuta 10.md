@@ -28,13 +28,15 @@ No aplica. Este documento registra una actualización técnica y no una reunión
 
 - La aplicación está implementada con React y Vite; incluye inicio de sesión, almacenamiento de token y rol, y pantallas para alumnos y docentes.
 - La navegación y los elementos del menú se adaptan al rol, pero eso no constituye una restricción de acceso.
+- Se agregó la gestión de avisos generales desde el dashboard docente y avisos asociados a dictados desde cada dictado. En el dashboard del alumno se muestran solo los avisos generales; los avisos de dictado se consultan en la página de la materia correspondiente.
 - La página de asistencias del alumno indica que la funcionalidad aún no está desarrollada.
-- La verificación actual de `npm run lint` y `npm run build` finaliza correctamente; el build informa que un bundle supera los 500 kB.
+- `npm run lint` y `npm run build` finalizan correctamente; el build informa que un bundle supera los 500 kB.
 
 ### 3.2. Backend
 
 - La aplicación está implementada con Express y TypeScript, y utiliza MikroORM con MySQL.
 - Se encuentran rutas para los módulos de personas, cursos, materias, dictados, exámenes, evaluaciones, materiales y foro.
+- Se agregó el módulo de Avisos con operaciones para crear, listar, obtener, actualizar y eliminar, asociado a la persona autora y, opcionalmente, a un dictado.
 - Hay inicio de sesión con JWT. El middleware de autenticación está aplicado a algunas rutas de usuarios y a las rutas del foro.
 - La autorización por rol todavía no está completada: no se observan validaciones de rol asociadas a las rutas y el tipo de persona se mantiene en la entidad `Persona`.
 - El script local `db:setup` ejecuta la actualización del esquema y la carga de datos de demostración. La base MySQL `secundaria` debe existir antes de ejecutarlo.
@@ -51,7 +53,7 @@ No aplica. Este documento registra una actualización técnica y no una reunión
 
 ## 5. Obstáculos / Desafíos Identificados
 
-- No se encontraron scripts de test en los `package.json` revisados ni archivos de pruebas con extensión `.test` o `.spec`.
+- No se encontraron scripts de test en los `package.json` revisados ni archivos de pruebas con extensión `.test` o `.spec`; por el momento la comprobación funcional de avisos fue manual.
 
 ---
 

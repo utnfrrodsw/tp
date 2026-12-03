@@ -362,7 +362,7 @@ El sistema ya permite registrar alumnos, gestionar personas y cursos, organizar 
 | FN-003 | Listado con filtro cada 2 integrantes           | ✅     |
 | FN-004 | Detalle por elemento en cada listado            | ✅     |
 | FN-005 | 1 epic o CUU cada 2 integrantes                 | ✅     |
-| FN-006 | CRUDs de todas las clases de negocio            | 🚩     |
+| FN-006 | CRUDs de todas las clases de negocio            | 🔄     |
 | FN-007 | 1 epic o CUU por integrante                     | 🚩     |
 | FN-008 | 2 CUU relacionados (data compartida)            | 🚩     |
 | FN-009 | Listados complejos/funcionalidad extra/opcional | 🔄     |
@@ -400,6 +400,61 @@ curl -X POST http://localhost:4000/api/auth/login \
 ```
 
 La respuesta exitosa contiene `user` (sin la contraseña) y `token` (JWT). En `/api/auth/login`, `identifier` acepta legajo o email.
+
+#### Ejemplos de operaciones
+
+Listar cursos:
+
+```bash
+curl http://localhost:4000/api/cursos
+```
+
+La respuesta contiene `success`, `message`, `data` (el listado) y `count`.
+
+Crear un curso:
+
+```bash
+curl -X POST http://localhost:4000/api/cursos \
+  -H "Content-Type: application/json" \
+  -d "{\"nroLetra\":\"1A\",\"turno\":\"MAÑANA\"}"
+```
+
+Crear un examen para un dictado:
+
+```bash
+curl -X POST http://localhost:4000/api/examenes \
+  -H "Content-Type: application/json" \
+  -d "{\"fechaExamen\":\"2026-12-15\",\"temas\":\"Temas de ejemplo\",\"copias\":30,\"dictadoId\":1}"
+```
+
+Registrar evaluaciones en lote para un examen:
+
+```bash
+curl -X POST http://localhost:4000/api/evaluaciones/batch-create \
+  -H "Content-Type: application/json" \
+  -d "{\"evaluaciones\":[{\"alumnoId\":12345678,\"examenId\":1,\"nota\":8,\"observacion\":\"Buen trabajo\"},{\"alumnoId\":23456789,\"examenId\":1,\"nota\":9}]}"
+```
+
+La respuesta exitosa de esta operación contiene `message`, `data` y `createdCount`. `nota` y `observacion` son opcionales en la operación por lote.
+
+Crear un material para un dictado:
+
+```bash
+curl -X POST http://localhost:4000/api/materiales \
+  -H "Content-Type: application/json" \
+  -d "{\"titulo\":\"Apunte de ejemplo\",\"descripcion\":\"Material de la unidad\",\"url\":\"https://example.com/apunte.pdf\",\"tipo\":\"pdf\",\"dictadoId\":1}"
+```
+
+Publicar un mensaje en el foro de un dictado (requiere JWT):
+
+```bash
+curl -X POST http://localhost:4000/api/foros/dictado/1 \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <token>" \
+  -d "{\"texto\":\"Consulta sobre el tema de la clase\"}"
+```
+
+Las rutas no marcadas como **JWT** en las tablas son públicas en la configuración actual del backend. Los IDs y datos de los ejemplos son ilustrativos y deben corresponder a registros existentes en la base.
 
 ### Usuarios
 
@@ -474,6 +529,29 @@ La respuesta exitosa contiene `user` (sin la contraseña) y `token` (JWT). En `/
 | ------ | ---- | ------ | ----------- |
 | GET | `/api/foros/dictado/:dictadoId` | JWT | Listar mensajes del foro de un dictado |
 | POST | `/api/foros/dictado/:dictadoId` | JWT | Crear un mensaje en el foro |
+
+### Avisos
+
+Un aviso sin `dictadoId` es general. Si se envía `dictadoId`, queda asociado a ese dictado. Los avisos se crean con el DNI de la persona autora; la fecha de creación se asigna en el servidor.
+
+| Método | Ruta | Descripción |
+| ------ | ---- | ----------- |
+| GET | `/api/avisos/generales` | Listar avisos generales |
+| GET | `/api/avisos/dictado/:dictadoId` | Listar avisos de un dictado |
+| GET | `/api/avisos/:id` | Obtener un aviso por ID |
+| POST | `/api/avisos` | Crear un aviso general o de dictado |
+| PUT | `/api/avisos/:id` | Actualizar título o contenido |
+| DELETE | `/api/avisos/:id` | Eliminar un aviso |
+
+Crear un aviso general:
+
+```bash
+curl -X POST http://localhost:4000/api/avisos \
+  -H "Content-Type: application/json" \
+  -d "{\"titulo\":\"Reunión escolar\",\"contenido\":\"La reunión será el viernes a las 10:00.\",\"autorDni\":20123457}"
+```
+
+Crear un aviso de dictado: se envía el mismo cuerpo agregando `"dictadoId": 1`. Para editar se envía por `PUT /api/avisos/:id` un cuerpo con `titulo`, `contenido` o ambos. La respuesta exitosa contiene `success`, `message` y `data` (salvo al eliminar, que contiene `success` y `message`).
 
 ## Evidencia de ejecución de test automáticos
 
