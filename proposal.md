@@ -3,40 +3,51 @@
 ## Grupo
 ### Integrantes
 * 50204 - Duran, Facundo Nicolás
-* 49853 - Gianotto, Leandro
-* 49438 - Simbel, Santino
+
+La propuesta original (2023) era grupal, con Leandro Gianotto (49853) y Santino Simbel (49438), que dejaron la materia. El trabajo se terminó en forma individual.
 
 ### Repositorios
-* [frontend app](https://github.com/facuduran31/frontend-tpdsw.git)
-* [backend app](https://github.com/facuduran31/backend-tpdsw.git)
+* [frontend app](https://github.com/facuduran31/frontend-tpdsw)
+* [backend app](https://github.com/facuduran31/backend-tpdsw)
+
+App publicada: https://tpdsw.duransystems.com · Documentación: [docs del backend](https://github.com/facuduran31/backend-tpdsw/blob/main/docs/README.md)
 
 ## Tema
 ### Descripción
-Se desarrollará un sistema de información utilizada por docentes para reservar un laboratorio un día específico o por cuatrimestre, además de materiales adicionales como notebooks, proyectores, etc. Por otro lado, los encargados de laboratorios gestionan las solicitudes de reservas, y las características de los laboratorios con sus respectivas computadoras y máquinas virtuales.
+Sala de Encargados. Los docentes reservan laboratorios para un día, un cuatrimestre o el año, con recursos adicionales (proyector, cables HDMI y VGA, mouse, zapatilla), o hacen otros pedidos a la sala. Los encargados revisan cada requerimiento, asignan un laboratorio, cambian su estado y el docente recibe un mail. Los encargados también mantienen el inventario de laboratorios, computadoras y máquinas virtuales.
 
 ### Modelo
-![imagen del modelo](https://imgur.com/soer9xz)
+[DER completo con la descripción de cada clase](https://github.com/facuduran31/backend-tpdsw/blob/main/docs/der.md)
 
+```mermaid
+erDiagram
+    USUARIO ||--o{ REQUERIMIENTO : "pide o atiende"
+    LABORATORIO |o--o{ REQUERIMIENTO : "se asigna a"
+    LABORATORIO ||--o{ COMPUTADORA : "tiene"
+    COMPUTADORA }o--o{ MAQUINAVIRTUAL : "tiene instalada"
+```
 
-
-## Alcance Funcional 
+## Alcance Funcional
 
 ### Alcance Mínimo
 
 Regularidad:
-|Requerimiento|Detalle|
+|Req|Detalle|
 |:-|:-|
-|CRUD simple|1. CRUD Usuario<br>2. CRUD Computadora<br>3. CRUD Máquina Virtual<br>4. CRUD Recurso<br>5. CRUD Laboratorio<br>6. CRUD Notebook<br>7. CRUD Proyector<br>8. CRUD Encargado<br>9. CRUD Reserva<br>10. CRUD Computadora_maquina_virtual<br>11. CRUD Notebook_Maquina_Virtual|
-|CRUD dependiente|1. CRUD reserva {depende de} CRUD docente+laboratorio+recurso<br>2. CRUD computadora  {depende de} CRUD lab|
-|Listado<br>+<br>detalle| 1. Listado de laboratorios disponibles para una fecha y hora seleccionada. => detalle CRUD Laboratorio.<br> 2. Listado de reservas que tengan estado pendiente. => detalle CRUD Reserva.|
-|CUU/Epic|1. Registrar reserva.<br>2. Confirmar reserva.|
+|CRUD simple|1. CRUD Laboratorio<br>2. CRUD Máquina Virtual<br>3. CRUD Usuario (docentes y encargados)|
+|CRUD dependiente|1. CRUD Computadora {depende de} CRUD Laboratorio<br>2. CRUD Requerimiento {depende de} CRUD Usuario y CRUD Laboratorio|
+|Listado<br>+<br>detalle| 1. Listado de requerimientos filtrado por estado, muestra docente, tipo, materia, fechas, laboratorio y estado => detalle muestra los datos del requerimiento, del docente y del laboratorio asignado|
+|CUU/Epic|1. Registrar requerimiento|
 
+Adicionales para Aprobación
+|Req|Detalle|
+|:-|:-|
+|CRUD |1. CRUD Usuario<br>2. CRUD Laboratorio<br>3. CRUD Computadora<br>4. CRUD Máquina Virtual<br>5. CRUD Requerimiento|
+|CUU/Epic|1. Registrar requerimiento (docente)<br>2. Atender requerimiento (encargado): toma el requerimiento registrado, le asigna un laboratorio y le cambia el estado<br>3. Cancelar requerimiento (docente)|
 
 ### Alcance Adicional Voluntario
 
-Adicionales para Aprobación
-|Requerimiento|Detalle|
+|Req|Detalle|
 |:-|:-|
-|Listado<br>+<br>detalle| 1. Listado de máquinas virtuales que tengan un software. => detalle CRUD Máquinas Virtuales.|
-|CUU/Epic|1. Cancelar reserva.|
-|Otros|1. Notificación de estado final de reserva vía mail.|
+|Listados |1. Mis requerimientos del docente, filtrados en curso (pendientes y atendidos) o historial (finalizados y cancelados)<br>2. Computadoras de un laboratorio, con su imagen|
+|Otros|1. Mail al docente cuando cambia el estado de su requerimiento<br>2. Subida de imágenes de las computadoras<br>3. Docker compose y despliegue público|
