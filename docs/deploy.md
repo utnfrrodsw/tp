@@ -11,7 +11,7 @@
 
 | Rol     | Email                           | Contraseña |
 | :------ | :------------------------------ | :--------- |
-| Admin   | admin@dswdiscover.com           | 123456     |
+| Admin   | admin@dswdiscover.com           | ClaveAdminDSW_2025     |
 | Creador | municipal.funes@dswdiscover.com | 123456     |
 | Creador | municipal.funes@dswdiscover.com | 123456     |
 | Cliente | lucia.fernandez@dswdiscover.com | 123456     |
