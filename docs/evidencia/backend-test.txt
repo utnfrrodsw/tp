@@ -1,0 +1,361 @@
+# pnpm test (mocha) - backend - 2026-12-09
+# commit: 0257089
+
+> dsw-backend@1.0.0 test /home/gtr/Documents/Documentos/GABI/proyectos/3ro/DSW - Desarrollo de Software/TrabajoPracticoGrupal/TP_DSW_BackendApp
+> mocha
+
+[dotenv@17.2.3] injecting env (15) from .env -- tip: 🗂️ backup and recover secrets: https://dotenvx.com/ops
+[dotenv@17.2.3] injecting env (0) from .env -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }
+(node:334717) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[info] MikroORM version: 5.9.8
+[discovery] ORM entity discovery started, using ReflectMetadataProvider
+[discovery] - processing 9 files
+[discovery] - processing entity Evento (/home/gtr/Documents/Documentos/GABI/proyectos/3ro/DSW - Desarrollo de Software/TrabajoPracticoGrupal/TP_DSW_BackendApp/src/evento/evento.entity.ts)
+[discovery] - processing entity Historia (/home/gtr/Documents/Documentos/GABI/proyectos/3ro/DSW - Desarrollo de Software/TrabajoPracticoGrupal/TP_DSW_BackendApp/src/historia/historia.entity.ts)
+[discovery] - processing entity Localidad (/home/gtr/Documents/Documentos/GABI/proyectos/3ro/DSW - Desarrollo de Software/TrabajoPracticoGrupal/TP_DSW_BackendApp/src/localidad/localidad.entity.ts)
+[discovery] - processing entity Provincia (/home/gtr/Documents/Documentos/GABI/proyectos/3ro/DSW - Desarrollo de Software/TrabajoPracticoGrupal/TP_DSW_BackendApp/src/provincia/provincia.entity.ts)
+[discovery] - processing entity PuntoDeInteres (/home/gtr/Documents/Documentos/GABI/proyectos/3ro/DSW - Desarrollo de Software/TrabajoPracticoGrupal/TP_DSW_BackendApp/src/puntoDeInteres/puntoDeInteres.entity.ts)
+[discovery] - processing entity Tag (/home/gtr/Documents/Documentos/GABI/proyectos/3ro/DSW - Desarrollo de Software/TrabajoPracticoGrupal/TP_DSW_BackendApp/src/tag/tag.entity.ts)
+[discovery] - processing entity Usuario (/home/gtr/Documents/Documentos/GABI/proyectos/3ro/DSW - Desarrollo de Software/TrabajoPracticoGrupal/TP_DSW_BackendApp/src/usuario/usuario.entity.ts)
+[discovery] - processing entity Valoracion (/home/gtr/Documents/Documentos/GABI/proyectos/3ro/DSW - Desarrollo de Software/TrabajoPracticoGrupal/TP_DSW_BackendApp/src/valoracion/valoracion.entity.ts)
+[discovery] - processing entity BaseEntity (/home/gtr/Documents/Documentos/GABI/proyectos/3ro/DSW - Desarrollo de Software/TrabajoPracticoGrupal/TP_DSW_BackendApp/src/shared/db/baseEntity.entity.ts)
+[discovery] - entity discovery finished, found 13 entities, took 81 ms
+[info] MikroORM successfully connected to database traveldb_dev on mysql://dsw:*****@localhost:3306
+[query] select 1 from information_schema.schemata where schema_name = 'traveldb_dev' [took 2 ms, 1 result]
+[query] show variables like 'auto_increment_increment' [took 5 ms, 1 result]
+[dotenv@17.2.3] injecting env (0) from .env -- tip: ⚙️  suppress all logs with { quiet: true }
+
+
+  Unit Tests: next occurrence of an event
+    ✔ is the event itself until it ends, for a non periodic one
+    ✔ is none once a non periodic event has ended
+    ✔ repeats a festivity every year: before its first time
+    ✔ repeats a festivity every year: while it is happening
+    ✔ repeats a festivity every year: right after it ends
+    ✔ repeats a festivity every year: years later
+    ✔ keeps a festivity that crosses the new year while it is happening
+    ✔ celebrates a 29 February festivity on the 28th in other years
+    ✔ ends on the same date every year, also across the end of February
+    ✔ never ends before it starts when only the end falls on 29 February
+    ✔ is included when an event is sent to the client
+
+  Unit Tests: festivities (/api/eventos)
+    creation
+      ✔ lets the municipal creator of the locality use a private point
+      ✔ forbids the municipal creator of another locality
+      ✔ forbids the owner of the point, who is not municipal
+      ✔ assigns the municipal creator of the locality when an admin creates it
+      ✔ rejects an admin where the locality has no municipal creator
+      ✔ rejects a festivity of a year or longer
+      ✔ rejects an image on an event that is not a festivity
+    management
+      ✔ lets the municipal creator of the locality edit and delete it
+      ✔ lets an admin edit and delete it
+      ✔ follows the office: a new municipal creator manages the earlier festivities
+      ✔ forbids the municipal creator of another locality to edit or delete it
+      ✔ forbids the owner of the point to edit or delete it
+      ✔ rejects changing the type of an event
+      ✔ rejects an end a year after the start
+      ✔ rejects a start a year before the end
+      ✔ rejects adding an image to an event that is not a festivity
+      ✔ lets the image be removed
+      ✔ only accepts the municipal creator of the locality as creator
+
+  Unit Tests: new event email notification
+    ✔ sends one message per user who has the point in their favorites
+    ✔ writes a Spanish plain text email with the event data
+    ✔ says that a festivity repeats every year
+    ✔ says on which days a periodic event repeats, until when and about holidays
+    ✔ says nothing about repetition for a non periodic event
+    ✔ configures the SMTP transport from the mail settings
+    ✔ uses implicit TLS on port 465
+    ✔ sends nothing when nobody has the point in their favorites
+    ✔ skips sending and logs only once when the mail host is missing
+    ✔ skips sending and logs only once when the mail port is missing
+    ✔ skips sending and logs only once when the mail user is missing
+    ✔ skips sending and logs only once when the mail password is missing
+    ✔ skips sending and logs only once when the mail from is missing
+    ✔ keeps sending after a failure and logs it without secrets or addresses
+    ✔ never rejects when the recipients cannot be loaded
+    ✔ prevents user text from injecting headers
+
+  Unit Tests: next occurrence of a periodic event
+    ✔ returns the next listed weekday: before it starts
+    ✔ returns the next listed weekday: while it is happening
+    ✔ returns the next listed weekday: right after it ends
+    ✔ returns the next listed weekday: years later
+    ✔ picks the closest of several days
+    ✔ does not start before the first date, even on a listed day
+    ✔ keeps a night that crosses midnight while it is happening
+    ✔ includes the last day of the repetition
+    ✔ is none once the repetition is over
+
+  Unit Tests: periodic events (/api/eventos)
+    ✔ stores the days, the holiday flag and the end of the repetition
+    ✔ rejects creating one with no days
+    ✔ rejects creating one with an empty list of days
+    ✔ rejects creating one with a day outside 1 to 7
+    ✔ rejects creating one with a repeated day
+    ✔ rejects creating one with an occurrence longer than a day
+    ✔ rejects creating one with an end before the first date
+    ✔ rejects creating one with no listed day inside the period
+    ✔ rejects creating one with a malformed end date
+    ✔ rejects creating one with days on a non periodic event
+    ✔ lets the end of the repetition be removed
+    ✔ rejects removing every day
+    ✔ rejects a start that makes an occurrence too long
+    ✔ rejects an end before the stored first date
+    ✔ rejects repetition days on an event that is not periodic
+
+  Unit Tests: managing an event (PUT and DELETE /api/eventos/:id)
+    ✔ lets an admin edit and delete it
+    ✔ lets the owner of the point edit and delete it
+    ✔ lets its creator on a public point edit and delete it
+    ✔ lets the owner of the point of an event without creator edit and delete it
+    ✔ forbids another creator to edit or delete it
+    ✔ forbids its creator once the point is private to edit or delete it
+    ✔ forbids its creator once the account is a client to edit or delete it
+    ✔ forbids a creator, on an event without creator to edit or delete it
+    ✔ forbids a client to edit or delete it
+    ✔ applies only the fields that can be edited
+    ✔ loads the current tags before replacing them, so that removing them all is saved
+    ✔ rejects moving an event to another point with 400
+    ✔ rejects an end before the stored start with 400
+    ✔ rejects a description over 255 characters with 400
+    ✔ lets an admin pass the event to another creator
+    ✔ rejects passing the event to a user who is not a creator
+    ✔ forbids the creator of an event to hand it to someone else
+    ✔ accepts the current creator sent back by that creator
+
+  Unit Tests: event creation permissions (POST /api/eventos)
+    ✔ allows an admin on a private point owned by someone else
+    ✔ allows a creator on a public point owned by someone else
+    ✔ allows a creator on their own private point
+    ✔ rejects a creator on a private point owned by someone else
+    ✔ rejects a regular user, even on a public point they own
+    ✔ stores who creates the event, whatever the body says
+    ✔ rejects a former creator whose session still says creator
+    ✔ responds 404 when the point of interest does not exist
+    ✔ responds 500 without creating when the permission lookup fails
+    ✔ checks the same point it persists and ignores extra body fields
+    ✔ notifies the new event without waiting for the notification to finish
+    ✔ does not notify when the event could not be persisted
+
+  Unit Tests: stories (/api/historias)
+    creation
+      ✔ lets the owner create a story, keeping only the known fields
+      ✔ accepts a description of 255 characters
+      ✔ rejects a description over 255 characters with 400
+      ✔ forbids a creator who does not own the point of interest
+    edition
+      ✔ removes the end date when it is sent as null
+      ✔ keeps the end date when it is not sent
+      ✔ rejects moving a story to another point of interest with 400
+      ✔ accepts the current point of interest and ignores unknown fields
+      ✔ rejects an end date before the stored start date with 400
+      ✔ rejects a description over 255 characters with 400
+      ✔ forbids a creator who does not own the story
+
+  Integration Test: Puntos de Interés
+[query] select `p0`.* from `punto_de_interes` as `p0` [took 3 ms, 48 results]
+[query] select `l0`.* from `localidad` as `l0` where `l0`.`id` in (3, 4, 1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 32) order by `l0`.`id` asc [took 3 ms, 14 results]
+[query] select `e0`.* from `evento` as `e0` where `e0`.`punto_de_interes_id` in (1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51) order by `e0`.`punto_de_interes_id` asc [took 3 ms, 42 results]
+[query] select `t0`.*, `p1`.`tag_id` as `fk__tag_id`, `p1`.`punto_de_interes_id` as `fk__punto_de_interes_id` from `tag` as `t0` left join `punto_de_interes_tags` as `p1` on `t0`.`id` = `p1`.`tag_id` where `p1`.`punto_de_interes_id` in (1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51) [took 7 ms, 69 results]
+[query] select `v0`.* from `valoracion` as `v0` where `v0`.`punto_de_interes_id` in (1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51) order by `v0`.`punto_de_interes_id` asc [took 5 ms, 121 results]
+    ✔ debería retornar una lista de puntos de interés con status 200 (187ms)
+
+  Integration Test: Gestion de Usuarios
+[query] select `l0`.* from `localidad` as `l0` limit 1 [took 1 ms, 1 result]
+[query] select `u0`.* from `usuario` as `u0` where `u0`.`gmail` = 'tester@utn.edu.ar' limit 1 [took 1 ms, 0 result]
+[query] select `l0`.* from `localidad` as `l0` where `l0`.`id` = 1 limit 1 [took 3 ms, 1 result]
+[query] select `u0`.* from `usuario` as `u0` where `u0`.`nombre` = 'Test UTN' limit 1 [took 1 ms, 0 result]
+[query] select `u0`.* from `usuario` as `u0` where `u0`.`gmail` = 'tester@utn.edu.ar' limit 1 [took 1 ms, 0 result]
+[query] begin
+[query] insert into `usuario` (`nombre`, `tipo`, `tipo_creador`, `gmail`, `password`, `localidad_id`) values ('Test UTN', 'usuario', NULL, 'tester@utn.edu.ar', '$2b$10$VxmDpambb29T9ZJvduHWAuvLzYjTFc6.SUAfQtffPyeFrMfQo8KN6', 1) [took 1 ms]
+[query] commit
+    ✔ Registro: debería registrar un nuevo usuario exitosamente (status 201) (207ms)
+[query] select `u0`.* from `usuario` as `u0` where `u0`.`gmail` = 'tester@utn.edu.ar' limit 1 [took 1 ms, 1 result]
+    ✔ Login: debería loguearse y recibir cookies de access y refresh (status 200) (110ms)
+[query] select `u0`.* from `usuario` as `u0` where `u0`.`id` = 42 limit 1 [took 1 ms, 1 result]
+[query] select `l0`.* from `localidad` as `l0` where `l0`.`id` in (1) order by `l0`.`id` asc [took 0 ms, 1 result]
+[query] select `p0`.* from `provincia` as `p0` where `p0`.`id` in (1) order by `p0`.`id` asc [took 2 ms, 1 result]
+[query] select `p0`.* from `punto_de_interes` as `p0` where `p0`.`usuario_id` in (42) order by `p0`.`usuario_id` asc [took 1 ms, 0 result]
+[query] select `p0`.*, `u1`.`punto_de_interes_id` as `fk__punto_de_interes_id`, `u1`.`usuario_id` as `fk__usuario_id` from `punto_de_interes` as `p0` left join `usuario_favoritos` as `u1` on `p0`.`id` = `u1`.`punto_de_interes_id` where `u1`.`usuario_id` in (42) [took 2 ms, 0 result]
+[query] select `e0`.*, `u1`.`evento_id` as `fk__evento_id`, `u1`.`usuario_id` as `fk__usuario_id` from `evento` as `e0` left join `usuario_agenda_evento` as `u1` on `e0`.`id` = `u1`.`evento_id` where `u1`.`usuario_id` in (42) [took 2 ms, 0 result]
+    ✔ Obtener Usuario: debería obtener los datos del usuario actual usando las cookies
+    ✔ Logout: debería limpiar las cookies al hacer logout
+[query] select `u0`.* from `usuario` as `u0` where `u0`.`gmail` = 'tester@utn.edu.ar' limit 1 [took 1 ms, 1 result]
+[query] begin
+[query] delete from `usuario` where `id` in (42) [took 1 ms]
+[query] commit
+
+  Unit Tests: Brevo mail delivery
+    ✔ is configured with only the Brevo key and sender, without SMTP settings
+    ✔ is not configured when the Brevo sender is missing
+    ✔ posts a plain text message to the Brevo API over HTTPS
+    ✔ strips line breaks from the subject
+    ✔ rejects with the status code only, never the key or the address
+    ✔ keeps using SMTP when no Brevo key is set
+
+  Unit Tests: owner of a point of interest (/api/puntosDeInteres)
+    creation
+      ✔ lets an admin create a point owned by a creator
+      ✔ lets a creator create an own point
+      ✔ rejects a client as owner
+      ✔ rejects an admin as owner
+      ✔ rejects a user who does not exist as owner
+    edition
+      ✔ lets an admin pass the point to another creator
+      ✔ rejects passing the point to a client
+      ✔ rejects passing the point to an admin
+      ✔ rejects passing the point to a user who does not exist
+      ✔ does not check an owner that stays the same
+      ✔ edits a point without touching the owner
+
+  Unit Tests: recommendations (GET /api/puntosDeInteres/recomendados)
+    ✔ requires a session
+    ✔ asks for the locality when the user has none
+    ✔ asks for favorites or events when the user has neither
+    ✔ searches the user's locality and returns only public data of each point
+    ✔ leaves out favorites, own points and points without a tag in common
+    ✔ ranks by the weight of the tags in common and then by average rating
+    ✔ counts the tags of every favorite
+    ✔ recommends from the scheduled events alone, loading their tags
+    ✔ adds one point per favorite and per scheduled event that has the tag
+    ✔ lists the heaviest shared tag first
+    ✔ returns at most six points
+    ✔ reports when nothing in the locality matches
+
+  seed of the demo and end-to-end database
+    ✔ puts three points of interest in every locality
+    ✔ has five users per locality, each one with the shared password (100ms)
+    ✔ uses the project domain, except for the three team members, who keep their own Gmail
+    ✔ keeps emails, names and tax ids unique
+    ✔ gives every locality exactly one municipal creator and one private creator
+    ✔ has at least five reviews per point, all by users of its locality
+    ✔ gives every point two weekly events, a finished one and an upcoming one
+    ✔ puts a yearly Christmas festivity in Rosario run by its municipal creator
+    ✔ gives the main point of every locality at least two stories
+    ✔ has coordinates for every point, so that it shows on the map
+    ✔ only lets private creators own private points
+    ✔ gives every user an 11-character CUIT matching usuarioSchema
+    ✔ supports production options for cloud image URLs and custom admin credentials (424ms)
+
+  server timezone
+    ✔ reads a time without a zone as Argentine time, wherever the server runs
+    ✔ stores the time back as the same wall clock it was given
+
+  Unit Tests: PuntoDeInteresController
+    ✔ Test con Stub: debería retornar 200 si el creador tiene puntos de interés
+    ✔ Test con Spy: debería denegar acceso (403) a usuarios que no son admin/creador
+    ✔ Test con Mock: debería persistir y sincronizar (flush) al agregar un PDI
+
+  Unit Test: UsuarioController - isAdmin
+    ✔ debería responder 200 si el usuario es admin
+    ✔ debería responder 401 si el usuario NO es admin
+
+  Unit Tests: user permissions (/api/usuarios)
+    registration
+      ✔ lets a visitor register as usuario (128ms)
+      ✔ lets a visitor register as creador (128ms)
+      ✔ forbids a visitor to create an admin
+      ✔ forbids a signed in user who is not an admin to create an admin
+      ✔ lets an admin create an admin (116ms)
+      ✔ recognises an admin whose access token has to be renewed (117ms)
+    edition
+      ✔ requires a session
+      ✔ forbids editing someone else's account
+      ✔ lets users edit their own account
+      ✔ forbids users to change their own type
+      ✔ accepts the current type sent back by the same user
+      ✔ lets an admin change the type of a user
+      ✔ applies only the known fields
+      ✔ stores a new password hashed (247ms)
+    account id in the address
+      ✔ does not take '500e-2' as the own account
+      ✔ does not take '0x5' as the own account
+      ✔ does not take '5.0' as the own account
+      ✔ does not take '05' as the own account
+      ✔ does not take '5abc' as the own account
+      ✔ applies the same rule to the detail
+    deletion, list and detail
+      ✔ answers 401 to a deletion without a session
+      ✔ answers 403 to a deletion by the same user
+      ✔ answers 200 to a deletion by an admin
+      ✔ answers 401 to a list without a session
+      ✔ answers 403 to a list for a user who is not an admin
+      ✔ answers 200 to a list for an admin
+      ✔ answers 401 to a detail without a session
+      ✔ answers 403 to a detail of someone else's account
+      ✔ answers 200 to a detail of the own account
+      ✔ answers 200 to a detail for an admin
+
+  Unit Tests: user types and locality (/api/usuarios)
+    registration
+      ✔ requires a locality
+      ✔ rejects an unknown locality
+      ✔ stores the locality and makes a new creator private (127ms)
+      ✔ gives no creator type to a regular user (118ms)
+      ✔ rejects a creator type for a regular user
+      ✔ forbids a visitor to register as municipal
+      ✔ lets an admin create a municipal creator (123ms)
+      ✔ allows only one municipal creator per locality
+    deletion
+      ✔ rejects deleting a creator with upcoming events
+      ✔ rejects deleting a user who owns points of interest
+      ✔ deletes a user with nothing in charge
+    edition
+      ✔ lets an admin make a creator municipal
+      ✔ forbids users to make themselves municipal
+      ✔ rejects a second municipal creator in the locality
+      ✔ accepts saving the municipal creator of the locality again
+      ✔ forbids municipal creators to move themselves to another locality
+      ✔ accepts the current locality sent back by a municipal creator
+      ✔ lets a private creator change locality
+      ✔ rejects moving a municipal creator to a locality that has one
+      ✔ requires a locality for a municipal creator
+      ✔ rejects an unknown locality
+      ✔ does not let the locality be removed
+      ✔ clears the creator type when the user stops being a creator
+      ✔ rejects turning a creator with points into a regular user
+      ✔ rejects turning a creator with points into an admin
+      ✔ lets a creator without points become an admin
+      ✔ rejects turning a creator with upcoming events into usuario
+      ✔ rejects turning a creator with upcoming events into admin
+      ✔ is not held back by events that are already history
+      ✔ is held back by a periodic event that is still repeating
+      ✔ rejects a creator type for a user who is not a creator
+
+  Unit Tests: user serialization
+    ✔ never serializes the password
+
+  Unit Tests: reviews (/api/valoraciones)
+    creation
+      ✔ requires a session
+      ✔ sets the author and the date on the server
+      ✔ rejects no stars with 400
+      ✔ rejects zero stars with 400
+      ✔ rejects six stars with 400
+      ✔ rejects half stars with 400
+      ✔ rejects no text with 400
+      ✔ rejects blank text with 400
+      ✔ rejects text over 255 characters with 400
+      ✔ answers 404 for an unknown point of interest
+      ✔ allows only one review per user and point of interest
+    reading
+      ✔ lists a point of interest reviews showing only the author id and name
+      ✔ lists every review without a filter
+      ✔ rejects an invalid point of interest filter with 400
+      ✔ shows one review with only the author id and name
+      ✔ answers 404 for an unknown review
+    edition and removal
+      ✔ changes only the stars and the text
+      ✔ rejects stars out of range with 400
+      ✔ lets an admin edit any review
+      ✔ forbids editing a review of another user
+      ✔ forbids deleting a review of another user
+
+
+  247 passing (4s)
+

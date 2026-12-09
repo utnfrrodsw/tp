@@ -1,0 +1,22 @@
+# pnpm test (vitest) - frontend - 2026-12-09
+# commit base: 1c946ce
+
+ RUN  v5.1.2 /home/gtr/Documents/Documentos/GABI/proyectos/3ro/DSW - Desarrollo de Software/TrabajoPracticoGrupal/TP_DSW_FrontendApp
+
+ ✓ src/components/ui/Estrellas.test.tsx > StarRating > renders five stars by default and fills as many as the rating 44ms
+ ✓ src/components/ui/Estrellas.test.tsx > StarRating > respects a custom maximum 17ms
+ ✓ src/components/ui/Estrellas.test.tsx > StarRating > uses the plural form for several reviews 16ms
+ ✓ src/components/ui/Estrellas.test.tsx > StarRating > uses the singular form for one review 7ms
+ ✓ src/components/modals/ConfirmDialog.test.tsx > ConfirmDialog > shows the message and the default texts 171ms
+ ✓ src/components/modals/ConfirmDialog.test.tsx > ConfirmDialog > uses the custom texts when they are given 23ms
+ ✓ src/components/modals/ConfirmDialog.test.tsx > ConfirmDialog > calls onConfirm only when the user confirms 52ms
+ ✓ src/components/modals/ConfirmDialog.test.tsx > ConfirmDialog > calls onCancel when the user cancels 28ms
+ ✓ src/components/modals/ConfirmDialog.test.tsx > ConfirmDialog > cancels with the Escape key 12ms
+ ✓ src/components/modals/ConfirmDialog.test.tsx > ConfirmDialog > focuses the cancel button first, so an accidental Enter does not confirm 6ms
+ ✓ src/components/modals/ConfirmDialog.test.tsx > ConfirmDialog > ignores the second click of a double click on confirm 20ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  09:00:44
+   Duration  2.25s (environment 63%, import 23%, tests 11%, transform 1%, worker 1%)
+
