@@ -3,7 +3,7 @@
 | Componente | URL                                       |
 | :--------- | :---------------------------------------- |
 | Frontend   | https://tp-dsw-frontend-app.vercel.app    |
-| Backend    | <!-- COMPLETAR: URL pública de la API --> |
+| Backend    | https://tpdswbackendapp-production.up.railway.app |
 
 ## Credenciales para la aplicación deployada
 
