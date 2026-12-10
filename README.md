@@ -17,7 +17,7 @@ Robiotics es una nueva tecnología para planificar intervenciones médicas hecha
 | API publicada | https://backendrobiotics.onrender.com/robiotics (documentación en [`API.md`](https://github.com/rosariomolinas/BackEndRobiotics/blob/main/API.md)) |
 | Credenciales de prueba | Usuario: `luke` / `luk` · Administrador: `admin` / `admin4321` |
 | Video de la app funcionando | [Ver en YouTube](https://youtu.be/pRr55tnaI6o) |
-| Pull request de la propuesta | COMPLETAR |
+| Pull request de la propuesta | [Pull Request](https://github.com/utnfrrodsw/tp/pull/276) |
 | Propuesta | [proposal.md](proposal.md) |
 
 
