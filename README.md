@@ -112,7 +112,7 @@ npm start                 # http://localhost:3000
 | --- | --- | --- |
 | `npm test` | `BackEndRobiotics` | Tests de login y de integración (Jest + Supertest) |
 
-[Tests]()
+[Tests](https://docs.google.com/document/d/1DGlPUWye-fKnC-8c8pknaDIIA-Ew84JMkbjNUU3d9qE/edit?usp=sharing)
 
 ## 4. Build de producción
 
