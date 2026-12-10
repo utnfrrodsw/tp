@@ -22,7 +22,7 @@ El backend expone una API REST e incluye autenticación mediante JWT almacenado 
 
 ### Modelo
 
-![Image](./assets/gestionTorneos.png)
+![Gestión de torneos](https://raw.githubusercontent.com/GianMarcoMercanzini/backend-dsw/main/docs/assets/gestionTorneos.png)
 
 ## Alcance Funcional
 
