@@ -142,6 +142,8 @@ La documentación debe presentarse para la instancia de defensa.
 
 Para conocer el detalle de la documentación referirse a [docs](docs.md).
 
+La documentación del proyecto se encuentra en el directorio [docs](docs/README.md).
+
 ## 4. Gestión del proyecto
 **TODO: En revisión**
 
