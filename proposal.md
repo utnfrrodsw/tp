@@ -2,51 +2,52 @@
 
 ## Grupo
 ### Integrantes
-* legajo - Apellido(s), Nombre(s)
+* 50204 - Duran, Facundo Nicolás
+
+La propuesta original (2023) era grupal, con Leandro Gianotto (49853) y Santino Simbel (49438), que dejaron la materia. El trabajo se terminó en forma individual.
 
 ### Repositorios
-* [frontend app](http://hyperlinkToGihubOrGitlab)
-* [backend app](http://hyperlinkToGihubOrGitlab)
-*Nota*: si utiliza un monorepo indicar un solo link con fullstack app.
+* [frontend app](https://github.com/facuduran31/frontend-tpdsw)
+* [backend app](https://github.com/facuduran31/backend-tpdsw)
+
+App publicada: https://tpdsw.duransystems.com · Documentación: [docs del backend](https://github.com/facuduran31/backend-tpdsw/blob/main/docs/README.md)
 
 ## Tema
 ### Descripción
-*2 a 6 líneas describiendo el negocio (menos es más)*
+Sala de Encargados. Los docentes reservan laboratorios para un día, un cuatrimestre o el año, con recursos adicionales (proyector, cables HDMI y VGA, mouse, zapatilla), o hacen otros pedidos a la sala. Los encargados revisan cada requerimiento, asignan un laboratorio, cambian su estado y el docente recibe un mail. Los encargados también mantienen el inventario de laboratorios, computadoras y máquinas virtuales.
 
 ### Modelo
-![imagen del modelo]()
+[DER completo con la descripción de cada clase](https://github.com/facuduran31/backend-tpdsw/blob/main/docs/der.md)
 
-*Nota*: incluir un link con la imagen de un modelo, puede ser modelo de dominio, diagrama de clases, DER. Si lo prefieren pueden utilizar diagramas con [Mermaid](https://mermaid.js.org) en lugar de imágenes.
+```mermaid
+erDiagram
+    USUARIO ||--o{ REQUERIMIENTO : "pide o atiende"
+    LABORATORIO |o--o{ REQUERIMIENTO : "se asigna a"
+    LABORATORIO ||--o{ COMPUTADORA : "tiene"
+    COMPUTADORA }o--o{ MAQUINAVIRTUAL : "tiene instalada"
+```
 
-## Alcance Funcional 
+## Alcance Funcional
 
 ### Alcance Mínimo
-
-*Nota*: el siguiente es un ejemplo para un grupo de 3 integrantes para un sistema de hotel. El 
 
 Regularidad:
 |Req|Detalle|
 |:-|:-|
-|CRUD simple|1. CRUD Tipo Habitacion<br>2. CRUD Servicio<br>3. CRUD Localidad|
-|CRUD dependiente|1. CRUD Habitación {depende de} CRUD Tipo Habitacion<br>2. CRUD Cliente {depende de} CRUD Localidad|
-|Listado<br>+<br>detalle| 1. Listado de habitaciones filtrado por tipo de habitación, muestra nro y tipo de habitación => detalle CRUD Habitacion<br> 2. Listado de reservas filtrado por rango de fecha, muestra nro de habitación, fecha inicio y fin estadía, estado y nombre del cliente => detalle muestra datos completos de la reserva y del cliente|
-|CUU/Epic|1. Reservar una habitación para la estadía<br>2. Realizar el check-in de una reserva|
-
+|CRUD simple|1. CRUD Laboratorio<br>2. CRUD Máquina Virtual<br>3. CRUD Usuario (docentes y encargados)|
+|CRUD dependiente|1. CRUD Computadora {depende de} CRUD Laboratorio<br>2. CRUD Requerimiento {depende de} CRUD Usuario y CRUD Laboratorio|
+|Listado<br>+<br>detalle| 1. Listado de requerimientos filtrado por estado, muestra docente, tipo, materia, fechas, laboratorio y estado => detalle muestra los datos del requerimiento, del docente y del laboratorio asignado|
+|CUU/Epic|1. Registrar requerimiento|
 
 Adicionales para Aprobación
 |Req|Detalle|
 |:-|:-|
-|CRUD |1. CRUD Tipo Habitacion<br>2. CRUD Servicio<br>3. CRUD Localidad<br>4. CRUD Provincia<br>5. CRUD Habitación<br>6. CRUD Empleado<br>7. CRUD Cliente|
-|CUU/Epic|1. Reservar una habitación para la estadía<br>2. Realizar el check-in de una reserva<br>3. Realizar el check-out y facturación de estadía y servicios|
-
+|CRUD |1. CRUD Usuario<br>2. CRUD Laboratorio<br>3. CRUD Computadora<br>4. CRUD Máquina Virtual<br>5. CRUD Requerimiento|
+|CUU/Epic|1. Registrar requerimiento (docente)<br>2. Atender requerimiento (encargado): toma el requerimiento registrado, le asigna un laboratorio y le cambia el estado<br>3. Cancelar requerimiento (docente)|
 
 ### Alcance Adicional Voluntario
 
-*Nota*: El Alcance Adicional Voluntario es opcional, pero ayuda a que la funcionalidad del sistema esté completa y será considerado en la nota en función de su complejidad y esfuerzo.
-
 |Req|Detalle|
 |:-|:-|
-|Listados |1. Estadía del día filtrado por fecha muestra, cliente, habitaciones y estado <br>2. Reservas filtradas por cliente muestra datos del cliente y de cada reserve fechas, estado cantidad de habitaciones y huespedes|
-|CUU/Epic|1. Consumir servicios<br>2. Cancelación de reserva|
-|Otros|1. Envío de recordatorio de reserva por email|
-
+|Listados |1. Mis requerimientos del docente, filtrados en curso (pendientes y atendidos) o historial (finalizados y cancelados)<br>2. Computadoras de un laboratorio, con su imagen|
+|Otros|1. Mail al docente cuando cambia el estado de su requerimiento<br>2. Subida de imágenes de las computadoras<br>3. Docker compose y despliegue público|
